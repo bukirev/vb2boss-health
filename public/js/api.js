@@ -3,7 +3,7 @@
  */
 
 const APP_URL = new URL("../", import.meta.url);
-const LOCAL_SERVER = APP_URL.pathname === "/" &&
+export const LOCAL_SERVER = APP_URL.pathname === "/" &&
   ["127.0.0.1", "localhost", "[::1]"].includes(APP_URL.hostname);
 const SUMMARY_URL = new URL(LOCAL_SERVER ? "api/summary" : "data/summary.json", APP_URL);
 

@@ -15,22 +15,26 @@ import {
 const CARD_ICONS = new Set(["pulse", "radar", "drop", "map", "broadcast"]);
 const CHECK_STATUSES = ["ok", "warning", "critical", "unknown", "offline"];
 
-export function renderOverall(summary, { online = true, fetchedAt = 0 } = {}) {
+export function renderOverall(summary, { online = true, fetchedAt = 0, stale = false } = {}) {
   const block = document.getElementById("overall");
   if (!block) return;
 
   const overall = summary?.overall || null;
   let status = overall ? normalizeStatus(overall.status) : "unknown";
-  let title = overall?.label || "Проверяю источники";
-  let hint = overall?.hint || "Первый сбор может занять несколько секунд.";
+  let title = overall ? overall.label || statusMeta(status).label : "Проверяю источники";
+  let hint = overall ? overall.hint || "" : "Первый сбор может занять несколько секунд.";
   const counts = overall?.counts || null;
 
   if (online === false) {
     status = "offline";
     title = "Нет связи с сервером";
     hint = summary
-      ? `Показаны последние данные от ${fmtClock(fetchedAt)}. Проверьте, что локальный сервер запущен.`
-      : "Локальный сервер не отвечает. Запустите start.cmd и нажмите «Повторить».";
+      ? `Показаны последние данные от ${fmtClock(fetchedAt)}.`
+      : "Не удалось получить сводку. Нажмите «Повторить».";
+  } else if (stale) {
+    status = "unknown";
+    title = "Сводка устарела";
+    hint = `На карточках показаны данные от ${fmtClock(fetchedAt)}.`;
   } else if (online === "checking") {
     if (summary) {
       hint = `Проверяю актуальность · данные от ${fmtClock(fetchedAt)}`;
@@ -51,7 +55,7 @@ export function renderOverall(summary, { online = true, fetchedAt = 0 } = {}) {
 
   const countsNode = document.getElementById("overall-counts");
   if (countsNode) {
-    countsNode.classList.toggle("is-stale", online === false);
+    countsNode.classList.toggle("is-stale", stale || online === false);
     clearNode(countsNode).append(
       ...(counts
         ? countChips(counts, summary ? null : "Нет данных")

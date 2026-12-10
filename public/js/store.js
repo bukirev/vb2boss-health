@@ -5,7 +5,9 @@
 
 const SETTINGS_KEY = "vb2health.settings.v1";
 const CACHE_KEY = "vb2health.cache.v1";
-const HISTORY_KEY = "vb2health.history.v1";
+const HISTORY_KEY = new URL("../", import.meta.url).pathname === "/"
+  ? "vb2health.history.v1"
+  : "vb2health.history.v2";
 const HISTORY_LIMIT = 48;
 const HISTORY_MERGE_MS = 15_000;
 
@@ -64,17 +66,14 @@ export function loadHistory() {
     .slice(-HISTORY_LIMIT);
 }
 
-export function pushHistory(status) {
+export function pushHistory(status, sampledAt) {
   if (!STATUSES.has(String(status))) return loadHistory();
   const history = loadHistory();
   const next = [...history];
   const last = next[next.length - 1];
-  const now = Date.now();
-  if (last && now - last.t < HISTORY_MERGE_MS) {
-    next[next.length - 1] = { t: last.t, status: String(status) };
-  } else {
-    next.push({ t: now, status: String(status) });
-  }
+  if (last && sampledAt <= last.t) return history;
+  if (last && sampledAt - last.t < HISTORY_MERGE_MS) next.pop();
+  next.push({ t: sampledAt, status: String(status) });
   const capped = next.slice(-HISTORY_LIMIT);
   write(HISTORY_KEY, capped);
   return capped;

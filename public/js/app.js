@@ -4,6 +4,7 @@
  */
 
 import {
+  LOCAL_SERVER,
   getSummary,
   refreshSummary,
 } from "./api.js";
@@ -76,7 +77,7 @@ function init() {
   const cache = loadCache();
   if (cache?.summary) {
     state.summary = cache.summary;
-    state.fetchedAt = cache.savedAt || 0;
+    state.fetchedAt = Date.parse(cache.summary.generatedAt) || cache.savedAt || 0;
     state.lastStatuses = cache.statuses || {};
     indexServices();
   }
@@ -154,7 +155,7 @@ async function fetchSummary({ force = false, reason = "auto" } = {}) {
     try {
       const summary = force ? await refreshSummary() : await getSummary();
       if (!isSummary(summary)) {
-        throw new Error("Локальный сервер вернул неожиданный ответ.");
+        throw new Error("Источник вернул неожиданный ответ.");
       }
       applySummary(summary, reason);
       return summary;
@@ -179,21 +180,22 @@ function applySummary(summary, reason) {
   }
 
   state.summary = summary;
-  state.fetchedAt = Date.now();
+  state.fetchedAt = Date.parse(summary.generatedAt);
   state.online = true;
   state.lastStatuses = statuses;
   indexServices();
 
   saveCache(summary, statuses);
-  const history = pushHistory(summary.overall?.status || "unknown");
+  const stale = snapshotIsStale();
+  const history = stale ? loadHistory() : pushHistory(summary.overall.status, state.fetchedAt);
 
   renderAll();
   renderTimeline(history);
   showOfflineBanner(false);
   updateFooter(summary);
-  updateTitle(summary.overall?.status);
+  updateTitle(stale ? "unknown" : summary.overall.status);
   renderMeta();
-  handleTransitions(previous, statuses, reason);
+  if (!stale) handleTransitions(previous, statuses, reason);
 }
 
 function handleTransitions(previous, statuses, reason) {
@@ -287,9 +289,14 @@ function setLoading(loading) {
   renderMeta();
 }
 
+function snapshotIsStale() {
+  return !LOCAL_SERVER && state.summary && Date.now() - state.fetchedAt > 10 * 60_000;
+}
+
 function renderAll() {
   renderOverall(state.summary, {
     online: state.online,
+    stale: snapshotIsStale(),
     fetchedAt: state.fetchedAt,
   });
   renderServices(state.summary, {
@@ -316,6 +323,11 @@ function renderMeta() {
   if (!state.summary) {
     dom.updatedText.textContent = "Ожидаю данные";
     setLiveDot("");
+    return;
+  }
+
+  if (snapshotIsStale()) {
+    setMeta(`Сводка устарела · ${fmtClock(state.fetchedAt)}`, "is-warn");
     return;
   }
 
@@ -356,7 +368,7 @@ function showOfflineBanner(visible) {
 
 function updateFooter(summary) {
   if (!dom.footerMeta) return;
-  const parts = ["GitHub Actions"];
+  const parts = [LOCAL_SERVER ? "Локальный сервер" : "GitHub Actions"];
   if (summary?.generatedAt) {
     parts.push(`обновлено ${fmtClock(new Date(summary.generatedAt).getTime())}`);
   }
@@ -587,6 +599,7 @@ function isSummary(value) {
     value &&
       typeof value === "object" &&
       Array.isArray(value.services) &&
+      Number.isFinite(Date.parse(value.generatedAt)) &&
       value.overall &&
       typeof value.overall === "object",
   );
