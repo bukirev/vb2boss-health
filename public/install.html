@@ -7,10 +7,10 @@
   <meta name="description" content="Компактный монитор здоровья контуров VB2BOSS. Установите как приложение на телефон или компьютер.">
   <meta name="theme-color" content="#0b1220">
   <meta name="color-scheme" content="dark light">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="VB2 Health">
@@ -209,7 +209,7 @@
       </div>
     </div>
 
-    <a href="/" class="btn btn-primary" id="openApp">
+    <a href="./" class="btn btn-primary" id="openApp">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
         <polyline points="15 3 21 3 21 9"></polyline>
@@ -269,14 +269,14 @@
     });
 
     // Try to get version from manifest
-    fetch('/manifest.webmanifest')
+    fetch('./manifest.webmanifest')
       .then(r => r.json())
       .then(m => { document.getElementById('version').textContent = m.version || '1.0.0'; })
       .catch(() => { document.getElementById('version').textContent = '1.0.0'; });
 
     // Register SW
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>

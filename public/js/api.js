@@ -1,9 +1,11 @@
 /**
- * Получение сводки из статического JSON (GitHub Pages).
- * Никакого локального сервера не требуется.
+ * Получение сводки из локального API или статического JSON.
  */
 
-const SUMMARY_URL = "/data/summary.json";
+const APP_URL = new URL("../", import.meta.url);
+const LOCAL_SERVER = APP_URL.pathname === "/" &&
+  ["127.0.0.1", "localhost", "[::1]"].includes(APP_URL.hostname);
+const SUMMARY_URL = new URL(LOCAL_SERVER ? "api/summary" : "data/summary.json", APP_URL);
 
 async function fetchWithTimeout(url, { timeout = 15_000 } = {}) {
   const controller = new AbortController();
@@ -45,14 +47,14 @@ export async function getSummary() {
 }
 
 export async function refreshSummary() {
-  // На GitHub Pages обновление происходит через GitHub Actions (каждые 2 мин)
-  // Здесь просто перезагружаем JSON с bust-кэшем
-  const url = `${SUMMARY_URL}?_=${Date.now()}`;
+  const url = new URL(SUMMARY_URL);
+  if (LOCAL_SERVER) url.searchParams.set("refresh", "1");
+  else url.searchParams.set("_", Date.now());
   return fetchWithTimeout(url, { timeout: 10_000 });
 }
 
 export async function getServerConfig() {
-  // Конфиг теперь не нужен (нет локального сервера, нет туннелей, нет токенов)
+  if (LOCAL_SERVER) return fetchWithTimeout(new URL("api/config", APP_URL));
   return {
     tunnel: {
       vb2map: false,

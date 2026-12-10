@@ -3,31 +3,33 @@
  * API всегда идёт в сеть — данные о состоянии нельзя показывать из кэша SW.
  */
 
-const VERSION = "v4";
-const SHELL_CACHE = `vb2health-shell-${VERSION}`;
-const RUNTIME_CACHE = `vb2health-runtime-${VERSION}`;
+const VERSION = "v5";
+const APP_URL = new URL(self.registration.scope);
+const CACHE_PREFIX = `vb2health-${APP_URL.pathname}-`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
+const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${VERSION}`;
 
 const SHELL = [
-  "/",
-  "/index.html",
-  "/install.html",
-  "/app.css",
-  "/manifest.webmanifest",
-  "/js/theme-init.js",
-  "/js/util.js",
-  "/js/store.js",
-  "/js/api.js",
-  "/js/render.js",
-  "/js/dialogs.js",
-  "/js/app.js",
-  "/icons/favicon.svg",
-  "/icons/favicon-32.png",
-  "/icons/apple-touch-icon.png",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/icon-maskable-192.png",
-  "/icons/icon-maskable-512.png",
-];
+  "./",
+  "./index.html",
+  "./install.html",
+  "./app.css",
+  "./manifest.webmanifest",
+  "./js/theme-init.js",
+  "./js/util.js",
+  "./js/store.js",
+  "./js/api.js",
+  "./js/render.js",
+  "./js/dialogs.js",
+  "./js/app.js",
+  "./icons/favicon.svg",
+  "./icons/favicon-32.png",
+  "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-192.png",
+  "./icons/icon-maskable-512.png",
+].map((path) => new URL(path, APP_URL).href);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -53,7 +55,7 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const keep = new Set([SHELL_CACHE, RUNTIME_CACHE]);
       for (const key of await caches.keys()) {
-        if (!keep.has(key)) await caches.delete(key);
+        if (key.startsWith(CACHE_PREFIX) && !keep.has(key)) await caches.delete(key);
       }
       await self.clients.claim();
     })(),
@@ -70,8 +72,9 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
-  if (url.pathname === "/sw.js") return;
+  if (!url.pathname.startsWith(APP_URL.pathname)) return;
+  const path = url.pathname.slice(APP_URL.pathname.length);
+  if (path.startsWith("api/") || path === "data/summary.json" || path === "sw.js") return;
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));
@@ -86,7 +89,7 @@ async function networkFirst(request) {
     const response = await fetch(request);
     if (response.ok) {
       const cache = await caches.open(SHELL_CACHE);
-      await cache.put("/index.html", response.clone());
+      await cache.put(request, response.clone());
       return response;
     }
     // Прокси или сам сервер могут ответить 502/503, пока приложение
@@ -108,8 +111,8 @@ async function cachedShell(request) {
   const cache = await caches.open(SHELL_CACHE);
   return (
     (await cache.match(request)) ||
-    (await cache.match("/index.html")) ||
-    (await cache.match("/"))
+    (await cache.match(new URL("index.html", APP_URL).href)) ||
+    (await cache.match(APP_URL.href))
   );
 }
 

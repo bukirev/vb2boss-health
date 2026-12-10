@@ -2,7 +2,7 @@ name: Collect Health & Deploy to GitHub Pages
 
 on:
   schedule:
-    - cron: "*/2 * * * *"  # каждые 2 минуты
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [master, main]
@@ -39,6 +39,9 @@ jobs:
       - name: Verify summary.json
         run: |
           cat public/data/summary.json | jq '.overall, .services[].status'
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

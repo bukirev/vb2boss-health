@@ -531,7 +531,7 @@ function registerServiceWorker() {
 
   const register = async () => {
     try {
-      const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+      const reg = await navigator.serviceWorker.register(new URL("../sw.js", import.meta.url));
 
       // Detect waiting SW (update available)
       if (reg.waiting) {
