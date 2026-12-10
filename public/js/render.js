@@ -314,9 +314,9 @@ function updateCardAge(card) {
     }
   }
 
-  node.textContent = age == null ? "—" : ageLabel(age);
-  node.title =
-    age == null ? "Возраст снимка неизвестен" : "Возраст снимка источника";
+  const short = document.documentElement.dataset.density === "minimal";
+  node.textContent = ageLabel(age, { short });
+  node.title = age == null ? "Возраст снимка неизвестен" : ageLabel(age);
 }
 
 export function renderMetric(metric) {

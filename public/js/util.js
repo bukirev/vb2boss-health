@@ -73,7 +73,7 @@ export function fmtPercent(value, digits = 1) {
   return `${fmtNumber(number, digits)}%`;
 }
 
-export function fmtAge(seconds) {
+export function fmtAge(seconds, { short = false } = {}) {
   if (seconds == null || !Number.isFinite(Number(seconds))) return "—";
   const total = Math.max(0, Math.round(Number(seconds)));
   if (total < 2) return "только что";
@@ -81,20 +81,20 @@ export function fmtAge(seconds) {
   if (total < 3600) {
     const minutes = Math.floor(total / 60);
     const rest = total % 60;
-    return rest > 0 && minutes < 10
+    return !short && rest > 0 && minutes < 10
       ? `${minutes} мин ${rest} с`
       : `${minutes} мин`;
   }
   const days = Math.floor(total / 86400);
   const hours = Math.floor((total % 86400) / 3600);
   const minutes = Math.floor((total % 3600) / 60);
-  if (days > 0) return `${days} д ${hours} ч`;
-  if (hours > 0) return `${hours} ч ${minutes} мин`;
+  if (days > 0) return short ? `${days} д` : `${days} д ${hours} ч`;
+  if (hours > 0) return short ? `${hours} ч` : `${hours} ч ${minutes} мин`;
   return `${minutes} мин`;
 }
 
-export function ageLabel(seconds) {
-  const text = fmtAge(seconds);
+export function ageLabel(seconds, options) {
+  const text = fmtAge(seconds, options);
   if (text === "—" || text === "только что") return text;
   return `${text} назад`;
 }

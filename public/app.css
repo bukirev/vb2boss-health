@@ -1726,6 +1726,10 @@ html[data-density="compact"] .overall-side {
 
 /* Однострочный режим */
 
+html[data-density="minimal"] main {
+  padding-inline: 8px;
+}
+
 html[data-density="minimal"] .overall {
   padding: 12px 14px;
 }
@@ -1747,7 +1751,7 @@ html[data-density="minimal"] .grid {
 
 html[data-density="minimal"] .card[data-id] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content 50px 68px;
+  grid-template-columns: minmax(0, 1fr) max-content 45px 68px;
   align-items: center;
   min-height: 44px;
   gap: 6px;
@@ -1789,6 +1793,9 @@ html[data-density="minimal"] .card-latency {
 
 html[data-density="minimal"] .card-age {
   grid-column: 4;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Адаптивность */

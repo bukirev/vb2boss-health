@@ -433,6 +433,7 @@ function applySettings(partial) {
   saveSettings({ ...state.settings, ...partial });
   state.settings = loadSettings();
   applyAppearance();
+  if ("density" in partial) updateAgeLabels();
   if ("pollSec" in partial) armTimer();
 }
 
