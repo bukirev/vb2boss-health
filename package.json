@@ -1,0 +1,14 @@
+{
+  "name": "vb2boss-health",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Локальный PWA-монитор здоровья контуров VB2BOSS",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

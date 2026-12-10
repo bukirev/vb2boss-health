@@ -1,0 +1,168 @@
+{
+    "schema_version": 1,
+    "generated_at": 1796839838,
+    "max_age_seconds": 180,
+    "status": "ok",
+    "checks": {
+        "memory": {
+            "status": "ok",
+            "value": {
+                "MemTotal": 8321716224,
+                "MemAvailable": 2590162944,
+                "SwapTotal": 2147479552,
+                "SwapFree": 2134740992
+            }
+        },
+        "disk": {
+            "status": "ok",
+            "value": {
+                "total_bytes": 82086711296,
+                "free_bytes": 56420229120,
+                "inode_free": 10216762,
+                "inode_total": 10354688
+            }
+        },
+        "load": {
+            "status": "ok",
+            "value": {
+                "load": [
+                    1.1298828125,
+                    0.9775390625,
+                    0.9794921875
+                ],
+                "vcpu": 4,
+                "uptime_seconds": 3569638.41
+            }
+        },
+        "unit:nginx": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:php8.4-fpm": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:mysql": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:cron": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:density-radar@scanner": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:density-radar@history": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:density-radar-analysis.timer": {
+            "status": "ok",
+            "value": "active"
+        },
+        "unit:density-radar-health.timer": {
+            "status": "ok",
+            "value": "active"
+        },
+        "http:vb2tr": {
+            "status": "ok",
+            "value": {
+                "seconds": 0.107,
+                "status": "ok",
+                "db": "ok"
+            }
+        },
+        "http:scanner": {
+            "status": "ok",
+            "value": {
+                "seconds": 0.047,
+                "live": 319,
+                "total": 319,
+                "groups": 32,
+                "expected_groups": 32
+            }
+        },
+        "http:history": {
+            "status": "ok",
+            "value": {
+                "seconds": 0.7,
+                "symbols": 607
+            }
+        },
+        "pipeline_watchdog": {
+            "status": "ok",
+            "value": {
+                "age_seconds": 36,
+                "codes": []
+            }
+        }
+    },
+    "limitations": [
+        "load is not CPU utilization",
+        "watchdog is an existing aggregate, not proof of weekly freshness",
+        "no billing, backups or external TLS expiry validation"
+    ],
+    "events": [
+        {
+            "id": 8,
+            "timestamp": 1796838301,
+            "check": "http:scanner",
+            "previous": "warning",
+            "status": "ok"
+        },
+        {
+            "id": 7,
+            "timestamp": 1796838238,
+            "check": "http:scanner",
+            "previous": "ok",
+            "status": "warning"
+        },
+        {
+            "id": 6,
+            "timestamp": 1796835588,
+            "check": "http:scanner",
+            "previous": "warning",
+            "status": "ok"
+        },
+        {
+            "id": 5,
+            "timestamp": 1796835524,
+            "check": "http:scanner",
+            "previous": "ok",
+            "status": "warning"
+        },
+        {
+            "id": 4,
+            "timestamp": 1796827015,
+            "check": "http:scanner",
+            "previous": "warning",
+            "status": "ok"
+        },
+        {
+            "id": 3,
+            "timestamp": 1796826949,
+            "check": "http:scanner",
+            "previous": "ok",
+            "status": "warning"
+        },
+        {
+            "id": 2,
+            "timestamp": 1796822579,
+            "check": "http:scanner",
+            "previous": "warning",
+            "status": "ok"
+        },
+        {
+            "id": 1,
+            "timestamp": 1796822517,
+            "check": "http:scanner",
+            "previous": "ok",
+            "status": "warning"
+        }
+    ],
+    "served_at": 1796839891,
+    "age_seconds": 53,
+    "stale": false
+}

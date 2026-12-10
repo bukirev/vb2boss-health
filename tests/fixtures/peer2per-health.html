@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Состояние сервиса трансляций</title>
+<style>
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #f4f6fa; color: #172136; }
+main { max-width: 46rem; margin: auto; padding: 1.5rem 1rem 3rem; }
+h1 { line-height: 1.2; }
+section { margin-top: 1.25rem; padding: .8rem 1rem; background: white; border-radius: .6rem; }
+section h2 { font-size: 1.2rem; }
+li { margin-block: .35rem; }
+[data-state="ok"] { color: #17613c; }
+[data-state="degraded"] { color: #895000; }
+[data-state="critical"] { color: #a12020; }
+[data-state="unknown"] { color: #50596e; }
+</style>
+</head>
+<body>
+<main>
+<h1>Состояние сервиса трансляций</h1>
+<p>Публичная сводка peer2per. Обновляется автоматически раз в 30 секунд.</p>
+<section aria-label="Общий статус" aria-live="polite">
+  <h2 id="status">Загрузка…</h2>
+  <p id="freshness">Снимок ещё не получен.</p>
+  <p id="stream"></p>
+</section>
+<section><h2>Проверки</h2><ul id="checks"></ul></section>
+<section><h2>Последние события</h2><ul id="events"></ul></section>
+<p>Исправный P2P-трекер не гарантирует обмен сегментами между зрителями.</p>
+<noscript>Для показа актуального статуса включите JavaScript.</noscript>
+</main>
+<script>
+"use strict";
+const names = {
+  memory: "Память", load: "Нагрузка", disk_root: "Системный диск", disk_hls: "Диск HLS",
+  nginx: "Веб-сервер", "rtmp-to-hls": "Конвертер RTMP → HLS", "webtorrent-tracker": "P2P-трекер",
+  "stream-admin-api": "Управление", "stream-telemetry": "Телеметрия", "certbot.timer": "Обновление TLS",
+  nginx_https: "HTTPS и TLS", tracker_http: "Ответ трекера", admin_http: "Ответ управления",
+  telemetry_http: "Ответ телеметрии", hls_delivery: "Доставка HLS"
+};
+const labels = {ok: "В норме", degraded: "Есть предупреждение", critical: "Сбой", unknown: "Нет данных"};
+const modes = {idle_or_no_input: "Эфир не обнаружен", live: "Обнаружен активный эфир",
+  stale: "Манифест эфира устарел", unknown: "Нет данных об эфире"};
+const el = id => document.getElementById(id);
+let snapshot;
+let fetching = false;
+let failed = false;
+function item(list, text, state = "") {
+  const li = document.createElement("li");
+  li.textContent = text;
+  li.dataset.state = state;
+  list.append(li);
+}
+function showStatus() {
+  const age = snapshot ? (Date.now() - Date.parse(snapshot.sampled_at)) / 1000 : Infinity;
+  const stale = !Number.isFinite(age) || age > 100 || age < -100;
+  const state = failed || stale ? "unknown" : snapshot.status;
+  el("status").dataset.state = state;
+  el("status").textContent = failed ? "Не удалось обновить статус" :
+    stale ? "Нет свежего снимка" : labels[state];
+  el("freshness").textContent = snapshot ?
+    "Последний снимок: " + new Date(snapshot.sampled_at).toLocaleString("ru-RU") +
+      (stale || failed ? ". Данные ниже могут быть устаревшими." : ".") :
+    "Снимок ещё не получен.";
+}
+async function loadStatus() {
+  if (fetching) return;
+  fetching = true;
+  try {
+    const response = await fetch("./health-data/status.json", {
+      cache: "no-store", signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error("Status unavailable");
+    const data = await response.json();
+    if (!Object.hasOwn(labels, data.status) || !Number.isFinite(Date.parse(data.sampled_at)) ||
+        !data.checks || !Array.isArray(data.events)) throw new Error("Invalid snapshot");
+    snapshot = data;
+    failed = false;
+    el("stream").textContent = modes[data.stream] || modes.unknown;
+    const checks = el("checks");
+    checks.replaceChildren();
+    for (const [key, name] of Object.entries(names)) {
+      const state = data.checks[key] || "unknown";
+      const label = key === "hls_delivery" && state === "ok" && data.stream === "idle_or_no_input"
+        ? "Не проверяется без эфира" : labels[state];
+      item(checks, name + ": " + label, state);
+    }
+    const events = el("events");
+    events.replaceChildren();
+    for (const event of data.events) {
+      const change = event.kind === "program_ended_or_missing" ? "Эфир больше не обнаруживается" :
+        event.kind === "restart" ? "Замечен автоперезапуск; " + labels[event.to] :
+        (event.from ? labels[event.from] + " → " : "") + labels[event.to];
+      item(events, new Date(event.at).toLocaleString("ru-RU") + " — " + names[event.check] + ": " + change);
+    }
+    if (!data.events.length) item(events, "Нет записей.");
+  } catch {
+    failed = true;
+  } finally {
+    fetching = false;
+    showStatus();
+  }
+}
+loadStatus();
+setInterval(loadStatus, 30000);
+setInterval(showStatus, 5000);
+</script>
+</body>
+</html>

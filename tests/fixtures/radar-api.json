@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "generated_at": 1796839891,
+  "max_age_seconds": 180,
+  "age_seconds": 29,
+  "status": "critical",
+  "snapshot_status": "critical",
+  "stale": false,
+  "checks": {
+    "memory": {
+      "status": "ok",
+      "value": {
+        "total_bytes": 8589934592,
+        "available_bytes": 4294967296,
+        "available_ratio": 0.5,
+        "swap_total_bytes": 2147483648,
+        "swap_used_bytes": 0
+      }
+    },
+    "disk:root": {
+      "status": "ok",
+      "value": {
+        "used_ratio": 0.4,
+        "free_bytes": 64424509440,
+        "inode_used_ratio": 0.2
+      }
+    },
+    "cpu_load": {
+      "status": "ok",
+      "value": {
+        "cpu_percent": 12.5,
+        "load1": 0.5,
+        "vcpu": 4,
+        "uptime_seconds": 100000
+      }
+    },
+    "unit:nginx.service": {
+      "status": "ok",
+      "value": {
+        "active_state": "active",
+        "restarts": 0,
+        "memory_current_bytes": 10485760
+      }
+    },
+    "unit:vb2marketradar.service": {
+      "status": "ok",
+      "value": {
+        "active_state": "active",
+        "restarts": 2,
+        "memory_current_bytes": 209715200
+      }
+    },
+    "unit:vb2deltapulse.service": {
+      "status": "critical",
+      "value": {
+        "active_state": "failed",
+        "restarts": 5,
+        "memory_current_bytes": 52428800
+      }
+    },
+    "http:vb2marketradar": {
+      "status": "ok",
+      "value": {
+        "status": "ok",
+        "readiness": "ready",
+        "tracked_symbols": 41,
+        "seconds": 0.21
+      }
+    },
+    "http:vb2deltapulse": {
+      "status": "ok",
+      "value": {
+        "status": "ok",
+        "bybit_connected": true,
+        "consecutive_failed_ticks": 0,
+        "last_latency_ms": 85
+      }
+    },
+    "tls:radar.vb2tr.ru": {
+      "status": "ok",
+      "value": {
+        "days_remaining": 45
+      }
+    },
+    "listener:8090": {
+      "status": "warning",
+      "value": {
+        "listening": true,
+        "addresses": ["0.0.0.0:8090"],
+        "unexpected_addresses": ["0.0.0.0:8090"]
+      }
+    }
+  },
+  "events": [
+    {
+      "timestamp": 1796839890,
+      "check": "unit:vb2deltapulse.service",
+      "previous": "ok",
+      "status": "critical"
+    },
+    {
+      "timestamp": 1796839880,
+      "check": "listener:8090",
+      "previous": "ok",
+      "status": "warning"
+    }
+  ],
+  "journal": {
+    "total_events": 12,
+    "included_events": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "port": 8787,
+  "cacheSeconds": 8,
+  "requestTimeoutMs": 10000,
+  "radarToken": "",
+  "vb2mapTunnelUrl": "",
+  "peer2perTunnelUrl": ""
+}
