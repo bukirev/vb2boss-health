@@ -3,13 +3,14 @@
  * API всегда идёт в сеть — данные о состоянии нельзя показывать из кэша SW.
  */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL_CACHE = `vb2health-shell-${VERSION}`;
 const RUNTIME_CACHE = `vb2health-runtime-${VERSION}`;
 
 const SHELL = [
   "/",
   "/index.html",
+  "/install.html",
   "/app.css",
   "/manifest.webmanifest",
   "/js/theme-init.js",
