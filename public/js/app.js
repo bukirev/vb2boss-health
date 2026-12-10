@@ -4,7 +4,6 @@
  */
 
 import {
-  getServerConfig,
   getSummary,
   refreshSummary,
 } from "./api.js";
@@ -46,7 +45,6 @@ const state = {
   loading: false,
   inFlight: null,
   timer: null,
-  serverConfig: null,
   lastStatuses: {},
   servicesById: new Map(),
   installPrompt: null,
@@ -85,9 +83,8 @@ function init() {
 
   renderTimeline(loadHistory());
   renderAll();
-  setMeta("Подключаюсь…", "is-loading");
+  setMeta("Загружаю…", "is-loading");
   if (state.summary) showOfflineBanner(false);
-  loadServerConfig();
   fetchSummary({ reason: "initial" });
 
   setInterval(updateAgeLabels, AGE_TICK_MS);
@@ -275,8 +272,8 @@ function handleFetchError(error, reason) {
   if (firstFailure && reason !== "initial") {
     showToast(
       error?.code === "timeout"
-        ? "Локальный сервер не ответил вовремя. Показаны последние данные."
-        : "Локальный сервер не отвечает. Показаны последние данные, если они есть.",
+        ? "Запрос не ответил вовремя. Показаны последние данные."
+        : "Не удалось загрузить данные. Показаны последние данные, если они есть.",
       { kind: "warning", duration: 7_000 },
     );
   }
@@ -353,17 +350,16 @@ function showOfflineBanner(visible) {
   const text = document.getElementById("offline-text");
   if (!text) return;
   text.textContent = state.fetchedAt
-    ? `Локальный сервер недоступен. Показаны данные от ${fmtClock(state.fetchedAt)}.`
-    : "Локальный сервер недоступен. Запустите start.cmd и повторите попытку.";
+    ? `Данные недоступны. Показаны данные от ${fmtClock(state.fetchedAt)}.`
+    : "Данные недоступны. Проверьте подключение к интернету.";
 }
 
 function updateFooter(summary) {
   if (!dom.footerMeta) return;
-  const parts = ["Локальный прокси · 127.0.0.1"];
-  if (Number.isFinite(Number(summary?.durationMs))) {
-    parts.push(`сбор ${fmtLatency(summary.durationMs)}`);
+  const parts = ["GitHub Actions"];
+  if (summary?.generatedAt) {
+    parts.push(`обновлено ${fmtClock(new Date(summary.generatedAt).getTime())}`);
   }
-  if (summary?.cached) parts.push("из кэша");
   dom.footerMeta.textContent = parts.join(" · ");
 }
 
@@ -490,14 +486,6 @@ async function changeNotifications(enabled) {
 function clearData() {
   clearLocalData();
   renderTimeline([]);
-}
-
-async function loadServerConfig() {
-  try {
-    state.serverConfig = await getServerConfig();
-  } catch {
-    state.serverConfig = state.serverConfig || null;
-  }
 }
 
 function armTimer(delay = null) {

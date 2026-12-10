@@ -1,0 +1,910 @@
+{
+  "generatedAt": "2026-12-10T10:16:11.269Z",
+  "overall": {
+    "status": "critical",
+    "counts": {
+      "ok": 2,
+      "warning": 0,
+      "critical": 2,
+      "unknown": 1,
+      "offline": 0
+    }
+  },
+  "services": [
+    {
+      "id": "vb2tr",
+      "name": "VB2TR",
+      "subtitle": "Торговый контур",
+      "icon": "pulse",
+      "order": 10,
+      "source": "https://api.vb2tr.ru/vb2tr/api/v1/vps-health.php",
+      "status": "ok",
+      "stale": false,
+      "ageSec": null,
+      "maxAgeSec": 180,
+      "checkedAt": "2026-12-10T10:16:11.012Z",
+      "latencyMs": 275,
+      "httpStatus": 200,
+      "checks": [
+        {
+          "key": "health",
+          "label": "Health endpoint",
+          "status": "ok",
+          "display": "OK",
+          "value": null,
+          "group": null
+        }
+      ],
+      "metrics": [],
+      "events": [],
+      "note": null,
+      "error": null,
+      "summary": {
+        "ok": 1,
+        "warning": 0,
+        "critical": 0,
+        "unknown": 0,
+        "offline": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "radar",
+      "name": "VB2MarketRadar",
+      "subtitle": "Радар рынков",
+      "icon": "radar",
+      "order": 20,
+      "source": "https://radar.vb2tr.ru/api/v1/vps-health?events_limit=100",
+      "status": "critical",
+      "stale": false,
+      "ageSec": null,
+      "maxAgeSec": 180,
+      "checkedAt": "2026-12-10T10:16:11.010Z",
+      "latencyMs": 187,
+      "httpStatus": 200,
+      "checks": [
+        {
+          "key": "health",
+          "label": "Health endpoint",
+          "status": "critical",
+          "display": "OK",
+          "value": null,
+          "group": null
+        }
+      ],
+      "metrics": [],
+      "events": [
+        {
+          "id": 496,
+          "timestamp": 1796897609,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 495,
+          "timestamp": 1796897236,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 494,
+          "timestamp": 1796897049,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 493,
+          "timestamp": 1796896491,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 492,
+          "timestamp": 1796896491,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 491,
+          "timestamp": 1796896304,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 490,
+          "timestamp": 1796896119,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 489,
+          "timestamp": 1796895561,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 488,
+          "timestamp": 1796895375,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 487,
+          "timestamp": 1796895000,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 486,
+          "timestamp": 1796894625,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 485,
+          "timestamp": 1796894440,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 484,
+          "timestamp": 1796894253,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 483,
+          "timestamp": 1796892762,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 482,
+          "timestamp": 1796892762,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 481,
+          "timestamp": 1796892574,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 480,
+          "timestamp": 1796892574,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 479,
+          "timestamp": 1796892200,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 478,
+          "timestamp": 1796891638,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 477,
+          "timestamp": 1796891638,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 476,
+          "timestamp": 1796891449,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 475,
+          "timestamp": 1796891260,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 474,
+          "timestamp": 1796891074,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 473,
+          "timestamp": 1796890509,
+          "check": "unit:vb2deltapulse.service",
+          "previous": "critical",
+          "status": "warning"
+        },
+        {
+          "id": 472,
+          "timestamp": 1796890321,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 471,
+          "timestamp": 1796890139,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 470,
+          "timestamp": 1796889587,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 469,
+          "timestamp": 1796889405,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 468,
+          "timestamp": 1796889221,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 467,
+          "timestamp": 1796889037,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 466,
+          "timestamp": 1796888661,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 465,
+          "timestamp": 1796888474,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 464,
+          "timestamp": 1796888101,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 463,
+          "timestamp": 1796887917,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 462,
+          "timestamp": 1796887917,
+          "check": "cpu_load",
+          "previous": "critical",
+          "status": "ok"
+        },
+        {
+          "id": 461,
+          "timestamp": 1796887729,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "critical"
+        },
+        {
+          "id": 460,
+          "timestamp": 1796887541,
+          "check": "unit:vb2deltapulse.service",
+          "previous": "warning",
+          "status": "critical"
+        },
+        {
+          "id": 459,
+          "timestamp": 1796887541,
+          "check": "http:vb2marketradar",
+          "previous": "critical",
+          "status": "warning"
+        },
+        {
+          "id": 458,
+          "timestamp": 1796887357,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "critical"
+        },
+        {
+          "id": 457,
+          "timestamp": 1796887357,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 456,
+          "timestamp": 1796886792,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 455,
+          "timestamp": 1796886232,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 454,
+          "timestamp": 1796886044,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 453,
+          "timestamp": 1796885302,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 452,
+          "timestamp": 1796884926,
+          "check": "http:vb2marketradar",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 451,
+          "timestamp": 1796884926,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 450,
+          "timestamp": 1796884739,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 449,
+          "timestamp": 1796884188,
+          "check": "http:vb2marketradar",
+          "previous": "critical",
+          "status": "warning"
+        },
+        {
+          "id": 448,
+          "timestamp": 1796884001,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "critical"
+        },
+        {
+          "id": 447,
+          "timestamp": 1796883816,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 446,
+          "timestamp": 1796883629,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 445,
+          "timestamp": 1796883447,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 444,
+          "timestamp": 1796883260,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 443,
+          "timestamp": 1796882887,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 442,
+          "timestamp": 1796882701,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 441,
+          "timestamp": 1796882701,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 440,
+          "timestamp": 1796882513,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 439,
+          "timestamp": 1796882328,
+          "check": "http:vb2marketradar",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 438,
+          "timestamp": 1796882142,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 437,
+          "timestamp": 1796882142,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 436,
+          "timestamp": 1796881955,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 435,
+          "timestamp": 1796881770,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 434,
+          "timestamp": 1796881586,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 433,
+          "timestamp": 1796881030,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 432,
+          "timestamp": 1796880843,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 431,
+          "timestamp": 1796880651,
+          "check": "unit:vb2deltapulse.service",
+          "previous": "critical",
+          "status": "warning"
+        },
+        {
+          "id": 430,
+          "timestamp": 1796880468,
+          "check": "unit:vb2deltapulse.service",
+          "previous": "warning",
+          "status": "critical"
+        },
+        {
+          "id": 429,
+          "timestamp": 1796880468,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 428,
+          "timestamp": 1796880281,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 427,
+          "timestamp": 1796879359,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 426,
+          "timestamp": 1796879177,
+          "check": "http:vb2marketradar",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 425,
+          "timestamp": 1796879177,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 424,
+          "timestamp": 1796878989,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 423,
+          "timestamp": 1796878989,
+          "check": "cpu_load",
+          "previous": "critical",
+          "status": "ok"
+        },
+        {
+          "id": 422,
+          "timestamp": 1796878805,
+          "check": "http:vb2marketradar",
+          "previous": "critical",
+          "status": "warning"
+        },
+        {
+          "id": 421,
+          "timestamp": 1796878805,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "critical"
+        },
+        {
+          "id": 420,
+          "timestamp": 1796878621,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "critical"
+        },
+        {
+          "id": 419,
+          "timestamp": 1796878621,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 418,
+          "timestamp": 1796878437,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 417,
+          "timestamp": 1796878061,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 416,
+          "timestamp": 1796877876,
+          "check": "http:vb2marketradar",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 415,
+          "timestamp": 1796877684,
+          "check": "http:vb2marketradar",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 414,
+          "timestamp": 1796877299,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 413,
+          "timestamp": 1796876368,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 412,
+          "timestamp": 1796876181,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 411,
+          "timestamp": 1796876181,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 410,
+          "timestamp": 1796875992,
+          "check": "unit:vb2deltapulse.service",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 409,
+          "timestamp": 1796875805,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 408,
+          "timestamp": 1796875618,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 407,
+          "timestamp": 1796875432,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 406,
+          "timestamp": 1796875058,
+          "check": "cpu_load",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 405,
+          "timestamp": 1796874872,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 404,
+          "timestamp": 1796874872,
+          "check": "cpu_load",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 403,
+          "timestamp": 1796874685,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 402,
+          "timestamp": 1796874499,
+          "check": "unit:vb2deltapulse.service",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 401,
+          "timestamp": 1796872641,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 400,
+          "timestamp": 1796872454,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 399,
+          "timestamp": 1796871341,
+          "check": "http:vb2deltapulse",
+          "previous": "warning",
+          "status": "ok"
+        },
+        {
+          "id": 398,
+          "timestamp": 1796871153,
+          "check": "http:vb2deltapulse",
+          "previous": "ok",
+          "status": "warning"
+        },
+        {
+          "id": 397,
+          "timestamp": 1796870968,
+          "check": "http:vb2marketradar",
+          "previous": "ok",
+          "status": "warning"
+        }
+      ],
+      "extra": {
+        "radarAuth": "none"
+      },
+      "note": null,
+      "error": null,
+      "summary": {
+        "ok": 0,
+        "warning": 0,
+        "critical": 1,
+        "unknown": 0,
+        "offline": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "vb2liq",
+      "name": "VB2LIQ",
+      "subtitle": "Ликвидность",
+      "icon": "drop",
+      "order": 30,
+      "source": "https://map.vb2tr.ru/vps-health/status",
+      "status": "ok",
+      "stale": false,
+      "ageSec": null,
+      "maxAgeSec": 180,
+      "checkedAt": "2026-12-10T10:16:11.163Z",
+      "latencyMs": 338,
+      "httpStatus": 200,
+      "checks": [
+        {
+          "key": "health",
+          "label": "Status",
+          "status": "ok",
+          "display": "ok",
+          "value": null,
+          "group": null
+        }
+      ],
+      "metrics": [],
+      "events": [],
+      "note": null,
+      "error": null,
+      "summary": {
+        "ok": 1,
+        "warning": 0,
+        "critical": 0,
+        "unknown": 0,
+        "offline": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "vb2map",
+      "name": "VB2Map",
+      "subtitle": "Карта нод",
+      "icon": "map",
+      "order": 40,
+      "source": "https://map.vb2tr.ru/backend-api/v1/health.php",
+      "status": "unknown",
+      "stale": false,
+      "ageSec": 0,
+      "maxAgeSec": 180,
+      "checkedAt": "2026-12-10T10:16:11.268Z",
+      "latencyMs": 440,
+      "httpStatus": 200,
+      "checks": [
+        {
+          "key": "db",
+          "label": "Database",
+          "status": "unknown",
+          "display": "—",
+          "value": null,
+          "group": null
+        }
+      ],
+      "metrics": [],
+      "events": [],
+      "note": null,
+      "error": null,
+      "summary": {
+        "ok": 0,
+        "warning": 0,
+        "critical": 0,
+        "unknown": 1,
+        "offline": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "peer2per",
+      "name": "peer2per",
+      "subtitle": "P2P стриминг",
+      "icon": "broadcast",
+      "order": 50,
+      "source": "https://stream.vb2tr.ru/health-data/status.json",
+      "status": "critical",
+      "stale": false,
+      "ageSec": null,
+      "maxAgeSec": 100,
+      "checkedAt": "2026-12-10T10:16:11.003Z",
+      "latencyMs": 171,
+      "httpStatus": 200,
+      "checks": [
+        {
+          "key": "health",
+          "label": "Health endpoint",
+          "status": "critical",
+          "display": "OK",
+          "value": null,
+          "group": null
+        }
+      ],
+      "metrics": [],
+      "events": [],
+      "extra": {
+        "stream": {
+          "label": "public",
+          "manifestAgeSec": null
+        }
+      },
+      "note": null,
+      "error": null,
+      "summary": {
+        "ok": 0,
+        "warning": 0,
+        "critical": 1,
+        "unknown": 0,
+        "offline": 0,
+        "total": 1
+      }
+    }
+  ]
+}

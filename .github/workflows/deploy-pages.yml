@@ -1,9 +1,11 @@
-name: Deploy PWA to GitHub Pages
+name: Collect Health & Deploy to GitHub Pages
 
 on:
+  schedule:
+    - cron: "*/2 * * * *"  # каждые 2 минуты
+  workflow_dispatch:
   push:
     branches: [master, main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,26 +14,45 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  collect:
     runs-on: ubuntu-latest
+    name: Collect health data
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
 
-      - name: Upload public folder as artifact
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run health collector
+        run: node scripts/collect-health.js
+
+      - name: Verify summary.json
+        run: |
+          cat public/data/summary.json | jq '.overall, .services[].status'
+
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
+  deploy:
+    needs: collect
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    name: Deploy to GitHub Pages
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,27 +1,19 @@
 /**
- * Тонкая обёртка над локальным API. Токен Radar передаётся только в POST
- * и никогда не сохраняется на клиенте.
+ * Получение сводки из статического JSON (GitHub Pages).
+ * Никакого локального сервера не требуется.
  */
 
-const JSON_HEADERS = {
-  accept: "application/json",
-  "content-type": "application/json",
-};
+const SUMMARY_URL = "/data/summary.json";
 
-async function request(path, { method = "GET", body = null, timeout = 25_000 } = {}) {
+async function fetchWithTimeout(url, { timeout = 15_000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
-
   try {
-    const response = await fetch(path, {
-      method,
-      headers: JSON_HEADERS,
-      body: body == null ? undefined : JSON.stringify(body),
+    const response = await fetch(url, {
       signal: controller.signal,
       cache: "no-store",
       credentials: "same-origin",
     });
-
     const text = await response.text();
     let data = null;
     try {
@@ -29,20 +21,16 @@ async function request(path, { method = "GET", body = null, timeout = 25_000 } =
     } catch {
       data = null;
     }
-
     if (!response.ok) {
-      const error = new Error(
-        data?.message || `Локальный сервер ответил HTTP ${response.status}`,
-      );
+      const error = new Error(`Failed to fetch ${url}: HTTP ${response.status}`);
       error.status = response.status;
-      error.code = data?.error || "http_error";
+      error.code = "http_error";
       throw error;
     }
-
     return data;
   } catch (error) {
     if (error?.name === "AbortError") {
-      const timeoutError = new Error("Локальный сервер не ответил вовремя");
+      const timeoutError = new Error("Request timed out");
       timeoutError.code = "timeout";
       throw timeoutError;
     }
@@ -52,18 +40,23 @@ async function request(path, { method = "GET", body = null, timeout = 25_000 } =
   }
 }
 
-export function getSummary() {
-  return request("/api/summary");
+export async function getSummary() {
+  return fetchWithTimeout(SUMMARY_URL);
 }
 
-export function refreshSummary() {
-  return request("/api/refresh", {
-    method: "POST",
-    body: {},
-    timeout: 35_000,
-  });
+export async function refreshSummary() {
+  // На GitHub Pages обновление происходит через GitHub Actions (каждые 2 мин)
+  // Здесь просто перезагружаем JSON с bust-кэшем
+  const url = `${SUMMARY_URL}?_=${Date.now()}`;
+  return fetchWithTimeout(url, { timeout: 10_000 });
 }
 
-export function getServerConfig() {
-  return request("/api/config", { timeout: 8_000 });
+export async function getServerConfig() {
+  // Конфиг теперь не нужен (нет локального сервера, нет туннелей, нет токенов)
+  return {
+    tunnel: {
+      vb2map: false,
+      peer2per: false,
+    },
+  };
 }
