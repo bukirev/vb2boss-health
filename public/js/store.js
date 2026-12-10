@@ -12,7 +12,7 @@ const HISTORY_LIMIT = 48;
 const HISTORY_MERGE_MS = 15_000;
 
 const THEMES = ["auto", "dark", "light"];
-const DENSITIES = ["comfortable", "compact"];
+const DENSITIES = ["comfortable", "compact", "minimal"];
 const STATUSES = new Set(["ok", "warning", "critical", "unknown", "offline"]);
 
 export const DEFAULT_SETTINGS = Object.freeze({

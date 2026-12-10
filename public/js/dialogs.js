@@ -150,6 +150,7 @@ export function openSettingsDialog(context = {}) {
       segmented("density", [
         { value: "comfortable", label: "Комфортно" },
         { value: "compact", label: "Компактно" },
+        { value: "minimal", label: "В одну строку" },
       ], settings.density || "comfortable", (value) => {
         context.onSettingsChange?.({ density: value });
       }),

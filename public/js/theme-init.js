@@ -10,7 +10,7 @@
     root.dataset.theme = ["auto", "dark", "light"].includes(settings?.theme)
       ? settings.theme
       : "auto";
-    root.dataset.density = ["comfortable", "compact"].includes(settings?.density)
+    root.dataset.density = ["comfortable", "compact", "minimal"].includes(settings?.density)
       ? settings.density
       : "comfortable";
   } catch {

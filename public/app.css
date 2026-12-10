@@ -1724,6 +1724,73 @@ html[data-density="compact"] .overall-side {
   gap: 11px;
 }
 
+/* Однострочный режим */
+
+html[data-density="minimal"] .overall {
+  padding: 12px 14px;
+}
+
+html[data-density="minimal"] .status-orb {
+  width: 40px;
+  height: 40px;
+}
+
+html[data-density="minimal"] .overall-copy h2 {
+  font-size: 1.15rem;
+}
+
+html[data-density="minimal"] .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+html[data-density="minimal"] .card[data-id] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 50px 68px;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 10px;
+}
+
+html[data-density="minimal"] :is(.card-head, .card-foot) {
+  display: contents;
+}
+
+html[data-density="minimal"] :is(.overall-side, .card-icon, .card-title p, .card .metrics, .card .checkbar, .card-chevron) {
+  display: none;
+}
+
+html[data-density="minimal"] .card-title h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+html[data-density="minimal"] .card .pill {
+  padding: 2px 6px;
+  gap: 4px;
+}
+
+html[data-density="minimal"] :is(.card-latency, .card-age) {
+  grid-row: 1;
+  justify-self: end;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 11px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-density="minimal"] .card-latency {
+  grid-column: 3;
+}
+
+html[data-density="minimal"] .card-age {
+  grid-column: 4;
+}
+
 /* Адаптивность */
 
 @media (max-width: 900px) {

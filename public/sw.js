@@ -3,7 +3,7 @@
  * API всегда идёт в сеть — данные о состоянии нельзя показывать из кэша SW.
  */
 
-const VERSION = "v6";
+const VERSION = "v7";
 const APP_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = `vb2health-${APP_URL.pathname}-`;
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
