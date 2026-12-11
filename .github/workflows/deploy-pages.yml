@@ -2,7 +2,8 @@ name: Collect Health & Deploy to GitHub Pages
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # Keep a five-minute cadence away from the top of the hour.
+    - cron: "2-57/5 * * * *"
   workflow_dispatch:
   push:
     branches: [master, main]
